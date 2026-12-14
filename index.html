@@ -8,283 +8,329 @@
 
 <style>
 :root{
---red:#e60023;
---darkred:#b9001c;
---bg:#f5f6fa;
---white:#ffffff;
---text:#202431;
---gray:#747b8b;
---border:#e8e9ef;
---green:#16a36a;
+  --red:#e60023;
+  --darkred:#b9001c;
+  --bg:#f5f6fa;
+  --white:#ffffff;
+  --text:#202333;
+  --muted:#777f91;
+  --border:#e7e8ee;
+  --green:#159957;
 }
 
 *{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Arial,sans-serif;
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,sans-serif;
 }
 
 body{
-background:var(--bg);
-color:var(--text);
+  background:var(--bg);
+  color:var(--text);
 }
 
 header{
-background:var(--white);
-padding:16px 5%;
-display:flex;
-justify-content:space-between;
-align-items:center;
-box-shadow:0 2px 12px #0000000b;
-position:sticky;
-top:0;
-z-index:10;
+  background:linear-gradient(135deg,var(--red),var(--darkred));
+  color:white;
+  padding:18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  box-shadow:0 4px 15px #0002;
 }
 
 .logo{
-display:flex;
-align-items:center;
-gap:10px;
-font-size:21px;
-font-weight:900;
-color:var(--red);
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:20px;
+  font-weight:bold;
 }
 
-.logo-icon{
-width:43px;
-height:43px;
-background:var(--red);
-color:white;
-border-radius:13px;
-display:flex;
-align-items:center;
-justify-content:center;
-font-size:21px;
+.logo-mark{
+  width:42px;
+  height:42px;
+  border:2px solid white;
+  border-radius:13px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:19px;
 }
 
-button{
-border:none;
-cursor:pointer;
-font-weight:bold;
-}
-
-.btn{
-background:var(--red);
-color:white;
-padding:13px 20px;
-border-radius:10px;
-}
-
-.btn:hover{
-background:var(--darkred);
+header button{
+  background:white;
+  color:var(--red);
+  border:0;
+  padding:10px 15px;
+  border-radius:20px;
+  font-weight:bold;
 }
 
 .container{
-width:92%;
-max-width:1100px;
-margin:auto;
+  width:100%;
+  max-width:520px;
+  margin:auto;
+  padding:18px;
 }
 
 .hero{
-margin-top:25px;
-background:linear-gradient(130deg,#e60023,#9d0019);
-color:white;
-padding:35px 25px;
-border-radius:20px;
+  background:linear-gradient(135deg,var(--red),var(--darkred));
+  color:white;
+  padding:27px 20px;
+  border-radius:20px;
+  margin-top:10px;
+  box-shadow:0 8px 20px #e6002325;
 }
 
 .hero h1{
-font-size:30px;
-margin-bottom:12px;
+  font-size:25px;
+  margin-bottom:10px;
 }
 
 .hero p{
-line-height:1.7;
-color:#ffe5e9;
+  line-height:1.6;
+  font-size:14px;
+  opacity:.95;
 }
 
-.section{
-margin-top:25px;
+.primary-btn{
+  background:white;
+  color:var(--red);
+  border:0;
+  padding:13px 18px;
+  border-radius:12px;
+  font-weight:bold;
+  margin-top:18px;
+  cursor:pointer;
 }
 
 .section-title{
-font-size:20px;
-margin-bottom:15px;
+  font-size:19px;
+  margin:25px 0 14px;
 }
 
-.cards{
-display:grid;
-grid-template-columns:repeat(2,1fr);
-gap:15px;
-}
-
-.card{
-background:white;
-padding:20px;
-border-radius:15px;
-box-shadow:0 3px 15px #00000008;
+.wallets{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
 }
 
 .wallet{
-display:flex;
-justify-content:space-between;
-align-items:center;
+  background:white;
+  padding:17px 13px;
+  border-radius:16px;
+  border:1px solid var(--border);
+  box-shadow:0 4px 12px #00000008;
+}
+
+.wallet small{
+  color:var(--muted);
+}
+
+.wallet h3{
+  margin-top:10px;
+  font-size:19px;
 }
 
 .wallet-icon{
-width:42px;
-height:42px;
-background:#fff0f2;
-color:var(--red);
-border-radius:12px;
-display:flex;
-align-items:center;
-justify-content:center;
-font-size:21px;
+  font-size:25px;
+  margin-bottom:8px;
 }
 
-.label{
-color:var(--gray);
-font-size:13px;
-margin-bottom:10px;
+.exchange-card{
+  background:white;
+  padding:20px;
+  border-radius:18px;
+  box-shadow:0 4px 15px #00000008;
+  border:1px solid var(--border);
 }
 
-.balance{
-font-size:23px;
-font-weight:900;
-margin-top:12px;
+.direction{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:20px;
 }
 
-.exchange{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:15px;
+.direction-label{
+  flex:1;
+  text-align:center;
+  background:#fff0f2;
+  color:var(--red);
+  padding:13px 7px;
+  border-radius:12px;
+  font-size:13px;
+  font-weight:bold;
 }
 
-.exchange .card{
-border:1px solid var(--border);
+.swap-btn{
+  width:43px;
+  height:43px;
+  border-radius:50%;
+  border:0;
+  background:var(--red);
+  color:white;
+  font-size:22px;
+  cursor:pointer;
+  flex-shrink:0;
 }
 
-.exchange h3{
-margin-bottom:12px;
-font-size:17px;
+label{
+  display:block;
+  font-size:13px;
+  font-weight:bold;
+  margin:15px 0 8px;
 }
 
-input,select{
-width:100%;
-padding:14px;
-border:1px solid var(--border);
-border-radius:9px;
-outline:none;
-margin-top:8px;
-margin-bottom:15px;
-font-size:15px;
-background:white;
+input{
+  width:100%;
+  padding:14px;
+  border:1px solid var(--border);
+  border-radius:11px;
+  outline:none;
+  font-size:15px;
+  background:#fafafa;
 }
 
-input:focus,select:focus{
-border-color:var(--red);
+input:focus{
+  border-color:var(--red);
 }
 
-.full{
-width:100%;
+.calculate-btn{
+  width:100%;
+  background:var(--red);
+  color:white;
+  border:0;
+  padding:15px;
+  border-radius:12px;
+  font-size:15px;
+  font-weight:bold;
+  margin-top:20px;
+  cursor:pointer;
+}
+
+.calculate-btn:active{
+  transform:scale(.98);
+}
+
+.result{
+  display:none;
+  background:#effaf4;
+  border:1px solid #c8ebd6;
+  border-radius:13px;
+  padding:15px;
+  margin-top:18px;
+  line-height:1.7;
+}
+
+.result h3{
+  color:var(--green);
+  margin-bottom:8px;
 }
 
 .notice{
-background:#fff4e5;
-color:#925500;
-padding:13px;
-border-radius:10px;
-font-size:12px;
-line-height:1.6;
-margin-top:18px;
+  background:#fff7e6;
+  border:1px solid #ffe0a3;
+  color:#795400;
+  padding:13px;
+  border-radius:12px;
+  margin-top:18px;
+  font-size:12px;
+  line-height:1.6;
 }
 
 .history{
-background:white;
-border-radius:15px;
-padding:20px;
-margin-top:25px;
-overflow-x:auto;
+  background:white;
+  border-radius:16px;
+  padding:18px;
+  border:1px solid var(--border);
+  margin-top:25px;
 }
 
-table{
-width:100%;
-border-collapse:collapse;
-min-width:450px;
+.empty{
+  text-align:center;
+  color:var(--muted);
+  padding:20px 5px;
+  font-size:13px;
 }
 
-th,td{
-padding:13px 8px;
-text-align:left;
-border-bottom:1px solid var(--border);
-font-size:13px;
+.history-item{
+  padding:12px 0;
+  border-bottom:1px solid var(--border);
+  font-size:13px;
+  line-height:1.7;
 }
 
-th{
-color:var(--gray);
+.history-item:last-child{
+  border-bottom:0;
 }
 
 footer{
-text-align:center;
-padding:30px 10px;
-color:var(--gray);
-font-size:13px;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  padding:30px 10px;
 }
 
 .modal{
-display:none;
-position:fixed;
-inset:0;
-background:#0009;
-z-index:100;
-align-items:center;
-justify-content:center;
-padding:20px;
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#0008;
+  z-index:10;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
 }
 
 .modal-box{
-background:white;
-width:100%;
-max-width:400px;
-padding:25px;
-border-radius:18px;
+  background:white;
+  width:100%;
+  max-width:380px;
+  border-radius:18px;
+  padding:22px;
 }
 
 .modal-box h2{
-margin-bottom:18px;
-color:var(--red);
+  margin-bottom:15px;
+  color:var(--red);
 }
 
-.close{
-float:right;
-background:#f1f1f1;
-padding:7px 11px;
-border-radius:8px;
+.modal-box input{
+  margin-bottom:12px;
 }
 
-.hidden{
-display:none!important;
+.modal-box button{
+  width:100%;
+  padding:14px;
+  border:0;
+  border-radius:11px;
+  background:var(--red);
+  color:white;
+  font-weight:bold;
+  margin-top:8px;
 }
 
-.status{
-color:var(--green);
-font-weight:bold;
+.close-btn{
+  background:#eee!important;
+  color:#333!important;
 }
 
-@media(max-width:650px){
-.cards,.exchange{
-grid-template-columns:1fr;
+.dashboard{
+  display:none;
 }
 
-.hero h1{
-font-size:25px;
-}
+@media(max-width:360px){
+  .wallet h3{
+    font-size:16px;
+  }
 
-header{
-padding:12px 4%;
-}
+  .direction-label{
+    font-size:11px;
+  }
 }
 </style>
 </head>
@@ -292,349 +338,324 @@ padding:12px 4%;
 <body>
 
 <header>
-
-<div class="logo">
-<div class="logo-icon">PH</div>
-<div>PH TRANSFER</div>
-</div>
-
-<button class="btn" onclick="openAuth()">
-Konekte
-</button>
-
+  <div class="logo">
+    <div class="logo-mark">PH</div>
+    <span>PH TRANSFER</span>
+  </div>
+  <button onclick="openModal()">Konekte</button>
 </header>
 
 <main class="container">
 
-<section class="hero">
-<h1>Byenveni sou PH TRANSFER 💎</h1>
+  <section class="hero">
+    <h1>Byenveni sou PH TRANSFER 💵</h1>
+    <p>
+      Transfè rapid, senp, an sekirite.
+      Dekouvri yon nouvo fason pou fè echanj
+      ant NatCash ak MonCash.
+    </p>
+    <button class="primary-btn" onclick="openModal()">
+      Kreye kont mwen
+    </button>
+  </section>
 
-<p>
-Fè echanj NatCash ak MonCash pi fasil.
-Yon platfòm ki fèt pou ede w prepare
-echanj ou yo rapidman.
-</p>
+  <section class="dashboard" id="dashboard">
 
-<br>
+    <h2 class="section-title">Kont mwen</h2>
 
-<button class="btn" style="background:white;color:#e60023"
-onclick="openAuth()">
-Kreye kont mwen
-</button>
-</section>
+    <div class="wallets">
 
-<div id="dashboard" class="hidden">
+      <div class="wallet">
+        <div class="wallet-icon">🔴</div>
+        <small>Balans MonCash</small>
+        <h3>0.00 HTG</h3>
+      </div>
 
-<section class="section">
+      <div class="wallet">
+        <div class="wallet-icon">🟢</div>
+        <small>Balans NatCash</small>
+        <h3>0.00 HTG</h3>
+      </div>
 
-<h2 class="section-title">
-Bonjou, <span id="username">Kliyan</span> 👋
-</h2>
+    </div>
 
-<div class="cards">
+    <h2 class="section-title">Fè yon echanj</h2>
 
-<div class="card">
-<div class="wallet">
-<div>
-<div class="label">Balans MonCash</div>
-<strong>MonCash 🔴</strong>
-</div>
-<div class="wallet-icon">M</div>
-</div>
+    <div class="exchange-card">
 
-<div class="balance" id="monBalance">0.00 HTG</div>
-</div>
+      <div class="direction">
 
-<div class="card">
-<div class="wallet">
-<div>
-<div class="label">Balans NatCash</div>
-<strong>NatCash 🟠</strong>
-</div>
-<div class="wallet-icon">N</div>
-</div>
+        <div class="direction-label" id="sendLabel">
+          NatCash
+        </div>
 
-<div class="balance" id="natBalance">0.00 HTG</div>
-</div>
+        <button class="swap-btn" onclick="swapDirection()">
+          🔄
+        </button>
 
-</div>
-</section>
+        <div class="direction-label" id="receiveLabel">
+          MonCash
+        </div>
 
-<section class="section">
+      </div>
 
-<h2 class="section-title">Fè yon echanj 🔄</h2>
+      <label id="amountLabel">Montan pou voye (HTG)</label>
 
-<div class="exchange">
+      <input
+        type="number"
+        id="amount"
+        placeholder="Antre montan an"
+        min="1"
+      >
 
-<div class="card">
+      <label id="numberLabel">Nimewo MonCash moun k ap resevwa a</label>
 
-<h3>NatCash ➡️ MonCash</h3>
+      <input
+        type="tel"
+        id="receiver"
+        placeholder="Antre nimewo telefòn nan"
+      >
 
-<label>Kantite ou vle voye</label>
-<input type="number" id="natAmount"
-placeholder="Antre kantite HTG"
-min="1">
+      <button class="calculate-btn" onclick="calculateExchange()">
+        Kalkile echanj lan
+      </button>
 
-<label>Nimewo MonCash k ap resevwa</label>
-<input type="tel" id="monNumber"
-placeholder="Egzanp: 37XXXXXXXX">
+      <div class="result" id="result">
+        <h3>Rezilta demonstrasyon an</h3>
+        <div id="resultText"></div>
+      </div>
 
-<button class="btn full"
-onclick="calculate('nat')">
-Kalkile echanj
-</button>
+      <div class="notice">
+        ⚠️ PH TRANSFER se yon demonstrasyon pou kounye a.
+        Pa gen transfè lajan reyèl ki fèt.
+        Pa antre PIN, modpas oswa kòd OTP MonCash/NatCash ou.
+      </div>
 
-<p id="natResult" style="margin-top:15px"></p>
+    </div>
 
-</div>
+    <div class="history">
 
-<div class="card">
+      <h2>Istorik echanj yo</h2>
 
-<h3>MonCash ➡️ NatCash</h3>
+      <div id="historyList" class="empty">
+        Ou poko gen okenn echanj nan demonstrasyon an.
+      </div>
 
-<label>Kantite ou vle voye</label>
-<input type="number" id="monAmount"
-placeholder="Antre kantite HTG"
-min="1">
+    </div>
 
-<label>Nimewo NatCash k ap resevwa</label>
-<input type="tel" id="natNumber"
-placeholder="Egzanp: 37XXXXXXXX">
+    <button class="calculate-btn" onclick="logout()">
+      Dekonekte
+    </button>
 
-<button class="btn full"
-onclick="calculate('mon')">
-Kalkile echanj
-</button>
-
-<p id="monResult" style="margin-top:15px"></p>
-
-</div>
-
-</div>
-
-<div class="notice">
-⚠️ Vèsyon sa a se yon demonstrasyon.
-Li pa resevwa, kenbe oswa transfere vrè lajan.
-Pa antre PIN oswa kòd OTP bous ou.
-</div>
-
-</section>
-
-<section class="history">
-
-<h2 class="section-title">Istorik tranzaksyon 📋</h2>
-
-<table>
-<thead>
-<tr>
-<th>Kalite</th>
-<th>Kantite</th>
-<th>Dat</th>
-<th>Eta</th>
-</tr>
-</thead>
-
-<tbody id="historyBody">
-<tr>
-<td colspan="4">Pa gen tranzaksyon pou kounye a.</td>
-</tr>
-</tbody>
-
-</table>
-
-</section>
-
-<br>
-
-<button class="btn" onclick="logout()">
-Dekonekte
-</button>
-
-</div>
-
-<footer>
-<strong>PH TRANSFER</strong>
-<p>NatCash ⇄ MonCash</p>
-<p>© 2026 PH TRANSFER — Tout dwa rezève.</p>
-</footer>
+  </section>
 
 </main>
 
-<!-- KONEKSYON AK ENSKRIPSYON -->
+<footer>
+  © 2026 PH TRANSFER — Tout dwa rezève.
+  <br><br>
+  Transfè reyèl ap disponib sèlman apre entegrasyon ofisyèl.
+</footer>
 
-<div class="modal" id="authModal">
+<div class="modal" id="accountModal">
 
-<div class="modal-box">
+  <div class="modal-box">
 
-<button class="close" onclick="closeAuth()">✕</button>
+    <h2 id="modalTitle">Kreye kont PH TRANSFER</h2>
 
-<h2 id="authTitle">Kreye kont</h2>
+    <input
+      type="text"
+      id="fullName"
+      placeholder="Non konplè"
+    >
 
-<div id="registerForm">
+    <input
+      type="tel"
+      id="phone"
+      placeholder="Nimewo telefòn"
+    >
 
-<label>Non konplè</label>
-<input id="name" placeholder="Antre non ou">
+    <input
+      type="password"
+      id="password"
+      placeholder="Modpas demonstrasyon"
+    >
 
-<label>Nimewo telefòn</label>
-<input id="phone" type="tel" placeholder="Antre nimewo ou">
+    <button onclick="loginDemo()">
+      Kontinye
+    </button>
 
-<label>Modpas</label>
-<input id="password" type="password" placeholder="Kreye yon modpas">
+    <button class="close-btn" onclick="closeModal()">
+      Fèmen
+    </button>
 
-<button class="btn full" onclick="register()">
-Kreye kont mwen
-</button>
+    <p style="font-size:11px;color:#777;margin-top:13px;line-height:1.5">
+      Fòm sa a se yon demonstrasyon vizyèl.
+      Li pa kreye yon kont reyèl ni li pa estoke modpas ou.
+    </p>
 
-<p style="margin-top:18px;font-size:13px">
-Ou deja gen kont?
-<button style="color:red;background:none"
-onclick="switchAuth()">Konekte</button>
-</p>
+  </div>
 
-</div>
-
-<div id="loginForm" class="hidden">
-
-<label>Nimewo telefòn</label>
-<input id="loginPhone" type="tel" placeholder="Nimewo telefòn">
-
-<label>Modpas</label>
-<input id="loginPassword" type="password" placeholder="Modpas">
-
-<button class="btn full" onclick="login()">
-Konekte
-</button>
-
-<p style="margin-top:18px;font-size:13px">
-Ou poko gen kont?
-<button style="color:red;background:none"
-onclick="switchAuth()">Kreye kont</button>
-</p>
-
-</div>
-
-</div>
 </div>
 
 <script>
 
-let user = null;
+let direction = "nat";
+let history = [];
 
-function openAuth(){
-document.getElementById("authModal").style.display="flex";
+function openModal(){
+  document.getElementById("accountModal").style.display="flex";
 }
 
-function closeAuth(){
-document.getElementById("authModal").style.display="none";
+function closeModal(){
+  document.getElementById("accountModal").style.display="none";
 }
 
-function switchAuth(){
+function loginDemo(){
 
-let register=document.getElementById("registerForm");
-let login=document.getElementById("loginForm");
+  const name = document.getElementById("fullName").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const password = document.getElementById("password").value;
 
-register.classList.toggle("hidden");
-login.classList.toggle("hidden");
+  if(!name || !phone || !password){
+    alert("Tanpri ranpli tout chan yo.");
+    return;
+  }
 
-document.getElementById("authTitle").textContent=
-register.classList.contains("hidden")?"Konekte":"Kreye kont";
+  if(password.length < 8){
+    alert("Modpas demonstrasyon an dwe gen omwen 8 karaktè.");
+    return;
+  }
 
-}
+  document.getElementById("dashboard").style.display="block";
 
-function register(){
+  closeModal();
 
-let name=document.getElementById("name").value.trim();
-let phone=document.getElementById("phone").value.trim();
-let password=document.getElementById("password").value;
+  document.getElementById("dashboard").scrollIntoView({
+    behavior:"smooth"
+  });
 
-if(!name||!phone||!password){
-alert("Tanpri ranpli tout chan yo.");
-return;
-}
-
-if(password.length<8){
-alert("Modpas la dwe gen omwen 8 karaktè.");
-return;
-}
-
-alert("Kont demonstrasyon an kreye. Konekte pou kontinye.");
-
-document.getElementById("loginPhone").value=phone;
-document.getElementById("loginPassword").value=password;
-
-switchAuth();
-
-}
-
-function login(){
-
-let phone=document.getElementById("loginPhone").value.trim();
-let password=document.getElementById("loginPassword").value;
-
-if(!phone||!password){
-alert("Tanpri antre nimewo ak modpas ou.");
-return;
-}
-
-user={
-name:"Kliyan PH",
-phone:phone
-};
-
-document.getElementById("username").textContent=user.name;
-
-document.getElementById("dashboard").classList.remove("hidden");
-
-closeAuth();
+  alert("Byenveni sou PH TRANSFER, " + name + " !");
 
 }
 
 function logout(){
 
-user=null;
+  document.getElementById("dashboard").style.display="none";
 
-document.getElementById("dashboard").classList.add("hidden");
-
-alert("Ou dekonekte.");
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
 
 }
 
-function calculate(direction){
+function swapDirection(){
 
-let amount=direction==="nat"
-?Number(document.getElementById("natAmount").value)
-:Number(document.getElementById("monAmount").value);
+  direction = direction === "nat" ? "mon" : "nat";
 
-let number=direction==="nat"
-?document.getElementById("monNumber").value.trim()
-:document.getElementById("natNumber").value.trim();
+  updateDirection();
 
-if(!amount||amount<=0){
-alert("Tanpri antre yon kantite lajan ki valab.");
-return;
+  document.getElementById("result").style.display="none";
+
 }
 
-if(!number){
-alert("Tanpri antre nimewo moun k ap resevwa a.");
-return;
+function updateDirection(){
+
+  const sendLabel = document.getElementById("sendLabel");
+  const receiveLabel = document.getElementById("receiveLabel");
+  const numberLabel = document.getElementById("numberLabel");
+
+  if(direction === "nat"){
+
+    sendLabel.innerText = "NatCash";
+    receiveLabel.innerText = "MonCash";
+
+    numberLabel.innerText =
+      "Nimewo MonCash moun k ap resevwa a";
+
+  }else{
+
+    sendLabel.innerText = "MonCash";
+    receiveLabel.innerText = "NatCash";
+
+    numberLabel.innerText =
+      "Nimewo NatCash moun k ap resevwa a";
+
+  }
+
 }
 
-let fee=amount*0.02;
-let total=amount-fee;
+function calculateExchange(){
 
-let result=direction==="nat"
-?document.getElementById("natResult")
-:document.getElementById("monResult");
+  const amount = Number(document.getElementById("amount").value);
+  const receiver = document.getElementById("receiver").value.trim();
 
-result.innerHTML=`
-<strong>Rezime echanj demonstrasyon</strong><br><br>
-Kantite: ${amount.toFixed(2)} HTG<br>
-Frè egzanp: ${fee.toFixed(2)} HTG<br>
-Kantite estime: ${total.toFixed(2)} HTG<br><br>
-<span style="color:#b9001c">
-Sa a pa yon transfè reyèl.
-</span>
-`;
+  if(!amount || amount <= 0){
+    alert("Tanpri antre yon montan ki valab.");
+    return;
+  }
+
+  if(!receiver){
+    alert("Tanpri antre nimewo moun k ap resevwa a.");
+    return;
+  }
+
+  const fee = amount * 0.02;
+  const finalAmount = amount - fee;
+
+  const sender = direction === "nat" ? "NatCash" : "MonCash";
+  const recipient = direction === "nat" ? "MonCash" : "NatCash";
+
+  document.getElementById("resultText").innerHTML = `
+    <p><strong>Sèvis depa:</strong> ${sender}</p>
+    <p><strong>Sèvis destinasyon:</strong> ${recipient}</p>
+    <p><strong>Montan antre:</strong> ${amount.toFixed(2)} HTG</p>
+    <p><strong>Frè demonstrasyon (2%):</strong> ${fee.toFixed(2)} HTG</p>
+    <p><strong>Montan estimatif:</strong> ${finalAmount.toFixed(2)} HTG</p>
+    <p><strong>Nimewo destinasyon:</strong> ${receiver}</p>
+    <br>
+    <strong>Sa a se yon estimasyon sèlman. Pa gen lajan ki deplase.</strong>
+  `;
+
+  document.getElementById("result").style.display="block";
+
+  addHistory(sender,recipient,amount);
+
+}
+
+function addHistory(sender,recipient,amount){
+
+  const date = new Date().toLocaleString();
+
+  history.unshift({
+    sender:sender,
+    recipient:recipient,
+    amount:amount,
+    date:date
+  });
+
+  const list = document.getElementById("historyList");
+
+  list.className="";
+  list.innerHTML="";
+
+  history.forEach(item=>{
+
+    const div = document.createElement("div");
+
+    div.className="history-item";
+
+    div.innerHTML = `
+      <strong>${item.sender} ➡️ ${item.recipient}</strong><br>
+      Montan: ${item.amount.toFixed(2)} HTG<br>
+      <small>${item.date}</small>
+      <br><span style="color:#159957">Demonstrasyon</span>
+    `;
+
+    list.appendChild(div);
+
+  });
 
 }
 
