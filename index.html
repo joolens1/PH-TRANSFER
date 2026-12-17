@@ -66,6 +66,7 @@ header button{
   padding:10px 15px;
   border-radius:20px;
   font-weight:bold;
+  cursor:pointer;
 }
 
 .container{
@@ -223,12 +224,20 @@ input:focus{
   border-radius:13px;
   padding:15px;
   margin-top:18px;
-  line-height:1.7;
+  line-height:1.8;
+  overflow-wrap:anywhere;
 }
 
 .result h3{
   color:var(--green);
   margin-bottom:8px;
+}
+
+.result-total{
+  font-size:20px;
+  font-weight:bold;
+  color:var(--green);
+  margin-top:8px;
 }
 
 .notice{
@@ -312,6 +321,7 @@ footer{
   color:white;
   font-weight:bold;
   margin-top:8px;
+  cursor:pointer;
 }
 
 .close-btn{
@@ -321,6 +331,16 @@ footer{
 
 .dashboard{
   display:none;
+}
+
+.fee-info{
+  background:#fff0f2;
+  border-radius:12px;
+  padding:13px;
+  margin-top:15px;
+  font-size:13px;
+  color:var(--darkred);
+  line-height:1.7;
 }
 
 @media(max-width:360px){
@@ -342,6 +362,7 @@ footer{
     <div class="logo-mark">PH</div>
     <span>PH TRANSFER</span>
   </div>
+
   <button onclick="openModal()">Konekte</button>
 </header>
 
@@ -349,11 +370,13 @@ footer{
 
   <section class="hero">
     <h1>Byenveni sou PH TRANSFER 💵</h1>
+
     <p>
       Transfè rapid, senp, an sekirite.
       Dekouvri yon nouvo fason pou fè echanj
       ant NatCash ak MonCash.
     </p>
+
     <button class="primary-btn" onclick="openModal()">
       Kreye kont mwen
     </button>
@@ -399,16 +422,26 @@ footer{
 
       </div>
 
-      <label id="amountLabel">Montan pou voye (HTG)</label>
+      <label>Montan pou voye (HTG)</label>
 
       <input
         type="number"
         id="amount"
         placeholder="Antre montan an"
         min="1"
+        step="0.01"
+        oninput="previewFee()"
       >
 
-      <label id="numberLabel">Nimewo MonCash moun k ap resevwa a</label>
+      <div class="fee-info" id="feePreview">
+        Frè PH TRANSFER: 5% sou montan echanj la.
+        <br>
+        Egzanp: 1,000 G = 50 G frè.
+      </div>
+
+      <label id="numberLabel">
+        Nimewo MonCash moun k ap resevwa a
+      </label>
 
       <input
         type="tel"
@@ -421,8 +454,11 @@ footer{
       </button>
 
       <div class="result" id="result">
-        <h3>Rezilta demonstrasyon an</h3>
+
+        <h3>Rezilta echanj lan</h3>
+
         <div id="resultText"></div>
+
       </div>
 
       <div class="notice">
@@ -461,7 +497,7 @@ footer{
 
   <div class="modal-box">
 
-    <h2 id="modalTitle">Kreye kont PH TRANSFER</h2>
+    <h2>Kreye kont PH TRANSFER</h2>
 
     <input
       type="text"
@@ -501,6 +537,7 @@ footer{
 <script>
 
 let direction = "nat";
+
 let history = [];
 
 function openModal(){
@@ -514,7 +551,9 @@ function closeModal(){
 function loginDemo(){
 
   const name = document.getElementById("fullName").value.trim();
+
   const phone = document.getElementById("phone").value.trim();
+
   const password = document.getElementById("password").value;
 
   if(!name || !phone || !password){
@@ -563,12 +602,15 @@ function swapDirection(){
 function updateDirection(){
 
   const sendLabel = document.getElementById("sendLabel");
+
   const receiveLabel = document.getElementById("receiveLabel");
+
   const numberLabel = document.getElementById("numberLabel");
 
   if(direction === "nat"){
 
     sendLabel.innerText = "NatCash";
+
     receiveLabel.innerText = "MonCash";
 
     numberLabel.innerText =
@@ -577,6 +619,7 @@ function updateDirection(){
   }else{
 
     sendLabel.innerText = "MonCash";
+
     receiveLabel.innerText = "NatCash";
 
     numberLabel.innerText =
@@ -586,58 +629,142 @@ function updateDirection(){
 
 }
 
+function previewFee(){
+
+  const amount = Number(document.getElementById("amount").value);
+
+  const preview = document.getElementById("feePreview");
+
+  if(!amount || amount <= 0){
+
+    preview.innerHTML =
+      "Frè PH TRANSFER: 5% sou montan echanj la.<br>Egzanp: 1,000 G = 50 G frè.";
+
+    return;
+  }
+
+  const fee = amount * 0.05;
+
+  const received = amount - fee;
+
+  preview.innerHTML = `
+    <strong>Frè PH TRANSFER (5%):</strong>
+    ${fee.toFixed(2)} G
+    <br>
+    <strong>Montan destinatè a ap resevwa:</strong>
+    ${received.toFixed(2)} G
+  `;
+
+}
+
 function calculateExchange(){
 
   const amount = Number(document.getElementById("amount").value);
+
   const receiver = document.getElementById("receiver").value.trim();
 
-  if(!amount || amount <= 0){
+  if(!Number.isFinite(amount) || amount <= 0){
+
     alert("Tanpri antre yon montan ki valab.");
+
     return;
   }
 
   if(!receiver){
+
     alert("Tanpri antre nimewo moun k ap resevwa a.");
+
     return;
   }
 
-  const fee = amount * 0.02;
+  // NOUVO TARIF PH TRANSFER: 5%
+
+  const fee = amount * 0.05;
+
   const finalAmount = amount - fee;
 
   const sender = direction === "nat" ? "NatCash" : "MonCash";
+
   const recipient = direction === "nat" ? "MonCash" : "NatCash";
 
-  document.getElementById("resultText").innerHTML = `
-    <p><strong>Sèvis depa:</strong> ${sender}</p>
-    <p><strong>Sèvis destinasyon:</strong> ${recipient}</p>
-    <p><strong>Montan antre:</strong> ${amount.toFixed(2)} HTG</p>
-    <p><strong>Frè demonstrasyon (2%):</strong> ${fee.toFixed(2)} HTG</p>
-    <p><strong>Montan estimatif:</strong> ${finalAmount.toFixed(2)} HTG</p>
-    <p><strong>Nimewo destinasyon:</strong> ${receiver}</p>
-    <br>
-    <strong>Sa a se yon estimasyon sèlman. Pa gen lajan ki deplase.</strong>
-  `;
+  const resultText = document.getElementById("resultText");
+
+  resultText.innerHTML = "";
+
+  const details = [
+    ["Sèvis depa:", sender],
+    ["Sèvis destinasyon:", recipient],
+    ["Montan antre:", amount.toFixed(2) + " HTG"],
+    ["Frè PH TRANSFER (5%):", fee.toFixed(2) + " HTG"],
+    ["Montan destinatè a resevwa:", finalAmount.toFixed(2) + " HTG"],
+    ["Nimewo destinasyon:", receiver]
+  ];
+
+  details.forEach(([label,value])=>{
+
+    const p = document.createElement("p");
+
+    const strong = document.createElement("strong");
+
+    strong.textContent = label + " ";
+
+    p.appendChild(strong);
+
+    p.appendChild(document.createTextNode(value));
+
+    resultText.appendChild(p);
+
+  });
+
+  const total = document.createElement("p");
+
+  total.className = "result-total";
+
+  total.textContent = "Frè ou peye: " + fee.toFixed(2) + " G";
+
+  resultText.appendChild(total);
+
+  const note = document.createElement("p");
+
+  note.style.marginTop = "10px";
+
+  note.style.fontSize = "12px";
+
+  note.textContent =
+    "Sa a se yon estimasyon demonstrasyon sèlman. Pa gen lajan ki deplase.";
+
+  resultText.appendChild(note);
 
   document.getElementById("result").style.display="block";
 
-  addHistory(sender,recipient,amount);
+  addHistory(sender,recipient,amount,fee,finalAmount);
 
 }
 
-function addHistory(sender,recipient,amount){
+function addHistory(sender,recipient,amount,fee,received){
 
   const date = new Date().toLocaleString();
 
   history.unshift({
+
     sender:sender,
+
     recipient:recipient,
+
     amount:amount,
+
+    fee:fee,
+
+    received:received,
+
     date:date
+
   });
 
   const list = document.getElementById("historyList");
 
   list.className="";
+
   list.innerHTML="";
 
   history.forEach(item=>{
@@ -646,12 +773,46 @@ function addHistory(sender,recipient,amount){
 
     div.className="history-item";
 
-    div.innerHTML = `
-      <strong>${item.sender} ➡️ ${item.recipient}</strong><br>
-      Montan: ${item.amount.toFixed(2)} HTG<br>
-      <small>${item.date}</small>
-      <br><span style="color:#159957">Demonstrasyon</span>
-    `;
+    const title = document.createElement("strong");
+
+    title.textContent = item.sender + " ➡️ " + item.recipient;
+
+    const info = document.createElement("p");
+
+    info.textContent =
+      "Montan: " + item.amount.toFixed(2) + " HTG";
+
+    const fee = document.createElement("p");
+
+    fee.textContent =
+      "Frè: " + item.fee.toFixed(2) + " HTG";
+
+    const received = document.createElement("p");
+
+    received.textContent =
+      "Destinatè resevwa: " + item.received.toFixed(2) + " HTG";
+
+    const date = document.createElement("small");
+
+    date.textContent = item.date;
+
+    const status = document.createElement("p");
+
+    status.style.color = "#159957";
+
+    status.textContent = "Demonstrasyon";
+
+    div.appendChild(title);
+
+    div.appendChild(info);
+
+    div.appendChild(fee);
+
+    div.appendChild(received);
+
+    div.appendChild(date);
+
+    div.appendChild(status);
 
     list.appendChild(div);
 
